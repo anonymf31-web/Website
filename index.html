@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagicWolfMC - Der professionellere Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: #ffd700;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            color: #ffed4e;
+        }
+
+        h2 {
+            color: #ffd700;
+            margin: 30px 0 20px 0;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .server-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .server-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .old-server {
+            border: 3px solid #ff6b6b;
+            opacity: 0.85;
+        }
+
+        .new-server {
+            border: 3px solid #51cf66;
+            background: rgba(81, 207, 102, 0.15);
+            box-shadow: 0 0 20px rgba(81, 207, 102, 0.3);
+        }
+
+        .server-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .feature {
+            margin: 15px 0;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+
+        .old-server .feature {
+            border-left-color: #ff6b6b;
+        }
+
+        .new-server .feature {
+            border-left-color: #51cf66;
+        }
+
+        .feature strong {
+            color: #ffd700;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .feature-icon {
+            margin-right: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(81, 207, 102, 0.3), rgba(81, 207, 102, 0.1));
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 3px solid #51cf66;
+            box-shadow: 0 0 30px rgba(81, 207, 102, 0.2);
+        }
+
+        .highlight-box h3 {
+            color: #51cf66;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .reason-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .reason-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #51cf66;
+            transition: transform 0.3s;
+        }
+
+        .reason-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .reason-item strong {
+            color: #ffd700;
+            font-size: 1.15em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .cta {
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(81, 207, 102, 0.4), rgba(102, 126, 234, 0.4));
+            border-radius: 20px;
+            border: 3px solid #51cf66;
+            box-shadow: 0 0 40px rgba(81, 207, 102, 0.3);
+        }
+
+        .cta h2 {
+            color: #51cf66;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+
+        .server-ip {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ffd700;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .negative {
+            color: #ff6b6b;
+        }
+
+        .positive {
+            color: #51cf66;
+        }
+
+        .vs {
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            color: #ffd700;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+                border-radius: 15px;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+                margin-bottom: 10px;
+            }
+
+            .subtitle {
+                font-size: 1em;
+                margin-bottom: 25px;
+            }
+
+            h2 {
+                font-size: 1.5em;
+                margin: 25px 0 15px 0;
+            }
+
+            .server-box {
+                padding: 20px;
+            }
+
+            .server-title {
+                font-size: 1.3em;
+            }
+
+            .feature {
+                padding: 15px;
+                margin: 12px 0;
+            }
+
+            .feature strong {
+                font-size: 1em;
+            }
+
+            .highlight-box {
+                padding: 20px;
+                margin: 30px 0;
+            }
+
+            .highlight-box h3 {
+                font-size: 1.3em;
+            }
+
+            .reason-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .reason-item {
+                padding: 15px;
+            }
+
+            .reason-item strong {
+                font-size: 1.05em;
+            }
+
+            .vs {
+                font-size: 1.5em;
+                margin: 15px 0;
+            }
+
+            .cta {
+                padding: 25px 15px;
+                margin-top: 30px;
+            }
+
+            .cta h2 {
+                font-size: 1.6em;
+                margin-bottom: 15px;
+            }
+
+            .cta p {
+                font-size: 1em !important;
+            }
+
+            .server-ip {
+                font-size: 1.3em;
+                padding: 15px;
+                margin: 15px 0;
+                word-break: break-all;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .subtitle {
+                font-size: 0.9em;
+            }
+
+            .server-title {
+                font-size: 1.2em;
+            }
+
+            .feature strong {
+                font-size: 0.95em;
+            }
+
+            .server-ip {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 MagicWolfMC.de 🌟</h1>
+        <div class="subtitle">Der professionellere Minecraft-Server</div>
+        
+        <h2>⚔️ Server-Vergleich ⚔️</h2>
+        
+        <div class="comparison">
+            <div class="server-box old-server">
+                <div class="server-title negative">❌ WolftopiaMC</div>
+                <div class="feature">
+                    <strong><span class="feature-icon">📉</span>Unprofessionelle Struktur</strong>
+                    Keine klare Organisation oder Verwaltung des Server-Teams
+                </div>
+                <div class="feature">
+                    <strong><span class="feature-icon">🎲</span>Zufällige Rang-Vergabe</strong>
+                    Developer-Ränge werden einfach so verteilt - ohne Prüfung der Fähigkeiten oder Qualifikationen
+                </div>
+                <div class="feature">
+                    <strong><span class="feature-icon">⚠️</span>Keine Qualitätsstandards</strong>
+                    Fehlende Code-Reviews und Qualitätskontrollen bei Plugins
+                </div>
+                <div class="feature">
+                    <strong><span class="feature-icon">❓</span>Chaotische Verwaltung</strong>
+                    Keine klaren Regeln für Berechtigungen und Verantwortlichkeiten
+                </div>
+                <div class="feature">
+                    <strong><span class="feature-icon">🔻</span>Unzuverlässig</strong>
+                    Inkonsistente Entscheidungen und mangelnde Transparenz
+                </div>
+            </div>
+
+            <div class="server-box new-server">
+                <div class="server-title positive">✅ MagicWolfMC.de</div>
+                <div class="feature">
+                    <strong><span class="feature-icon">📊</span>Professionelles Management</strong>
+                    Strukturiertes Team mit klaren Hierarchien und Verantwortlichkeiten
+                </div>
+                <div class="feature">
+                    <strong><span class="feature-icon">🏆</span>Verdiente Ränge</strong>
+                    Developers müssen ihre Skills beweisen - nur qualifizierte Teammitglieder!
+                </div>
+                <div class="feature">
+                    <strong><span class="feature-icon">✨</span>Hohe Qualitätsstandards</strong>
+                    Alle Plugins werden geprüft und getestet - nur das Beste für die Community
+                </div>
+                <div class="feature">
+                    <strong><span class="feature-icon">🎯</span>Organisiertes System</strong>
+                    Klare Richtlinien und transparente Entscheidungsprozesse
+                </div>
+                <div class="feature">
+                    <strong><span class="feature-icon">🔺</span>Zuverlässig & Stabil</strong>
+                    Langfristige Planung und kontinuierliche Verbesserungen
+                </div>
+            </div>
+        </div>
+
+        <div class="vs">VS</div>
+
+        <div class="highlight-box">
+            <h3>🎯 Warum MagicWolfMC.de die bessere Wahl ist</h3>
+            <div class="reason-grid">
+                <div class="reason-item">
+                    <strong>1. Keine Random-Ränge!</strong>
+                    Bei MagicWolfMC musst du deine Fähigkeiten unter Beweis stellen. Developer-Ränge werden nach echten Qualifikationen vergeben, nicht nach Zufall oder Sympathie.
+                </div>
+                <div class="reason-item">
+                    <strong>2. Professionelle Administration</strong>
+                    Ein strukturiertes Team mit klaren Regeln sorgt für faire und nachvollziehbare Entscheidungen.
+                </div>
+                <div class="reason-item">
+                    <strong>3. Geprüfte Code-Qualität</strong>
+                    Jedes Plugin durchläuft einen Review-Prozess - keine halbfertigen oder fehlerhaften Features.
+                </div>
+                <div class="reason-item">
+                    <strong>4. Transparente Community</strong>
+                    Alle wichtigen Entscheidungen werden erklärt und nachvollziehbar gemacht.
+                </div>
+                <div class="reason-item">
+                    <strong>5. Faire Beförderungen</strong>
+                    Wer sich engagiert und seine Kompetenz zeigt, wird belohnt - keine Willkür!
+                </div>
+                <div class="reason-item">
+                    <strong>6. Zukunftssicher</strong>
+                    Langfristige Planung und stetige Weiterentwicklung garantieren Stabilität.
+                </div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <h2>🌟 Spiele auf MagicWolfMC! 🌟</h2>
+            <p style="font-size: 1.3em; margin: 20px 0;">Der professionelle Standard für Minecraft-Server</p>
+            <div class="server-ip">MagicWolfMC.de</div>
+            <p style="font-size: 1.2em; margin-top: 20px;">Erlebe den Unterschied zwischen Chaos und Professionalität!</p>
+        </div>
+    </div>
+</body>
+</html>
